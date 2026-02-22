@@ -1,0 +1,330 @@
+{% extends "layouts/base.html" %} {% block head %}
+<link rel="stylesheet" href="/assets/css/blog.css" />
+<link rel="stylesheet" href="/assets/css/projects.css" />
+
+<!-- To ensure proper validation, prevent errors, and encourage developers to check, schema's are an opt-in feature. They're very bespoke and requires some customising  -->
+<!-- Uncomment the code below to enable Structured Data, and test it when you deploy to Netlify - https://developers.google.com/search/docs/appearance/structured-data -->
+{% include "components/post-schema.html" %} {% endblock %} {% block body %}
+<!-- ============================================ -->
+<!--                   Banner                     -->
+<!-- ============================================ -->
+
+<div id="banner-310">
+  <div class="cs-container">
+    <span class="cs-int-title">Blog</span>
+    <div class="cs-breadcrumbs">
+      <a href="/" class="cs-link">Home</a>
+      <a href="/blog/" class="cs-link">Blog</a>
+      <a href="/blog/{{ url }}/" class="cs-link cs-active">{{ title }}</a>
+    </div>
+    <br />
+    <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid"
+      >Roofing Helpline: {{ client.phoneFormatted }}</a
+    >
+  </div>
+  <!--Background Image-->
+  <picture class="cs-background">
+    <!--Mobile Image-->
+    <source
+      media="(max-width: 600px)"
+      srcset="{% getUrl image | resize({ width: 640, height: 600 }) | avif %}"
+      type="image/avif"
+    />
+    <source
+      media="(max-width: 600px)"
+      srcset="{% getUrl image | resize({ width: 640, height: 600 }) | webp %}"
+      type="image/webp"
+    />
+    <source
+      media="(max-width: 600px)"
+      srcset="{% getUrl image | resize({ width: 640, height: 600 }) | jpeg %}"
+      type="image/jpeg"
+    />
+    <!--Tablet Image-->
+    <source
+      media="(max-width: 1024px)"
+      srcset="{% getUrl image | resize({ width: 2048, height: 942 }) | avif %}"
+      type="image/avif"
+    />
+    <source
+      media="(max-width: 1024px)"
+      srcset="{% getUrl image | resize({ width: 2048, height: 942 }) | webp %}"
+      type="image/webp"
+    />
+    <source
+      media="(max-width: 1024px)"
+      srcset="{% getUrl image | resize({ width: 2048, height: 942 }) | jpeg %}"
+      type="image/jpeg"
+    />
+    <!--Desktop Image-->
+    <source
+      media="(min-width: 1024px)"
+      srcset="{% getUrl image | resize({ width: 2500, height: 628 }) | avif %}"
+      type="image/avif"
+    />
+    <source
+      media="(min-width: 1024px)"
+      srcset="{% getUrl image | resize({ width: 2500, height: 628 }) | webp %}"
+      type="image/webp"
+    />
+    <source
+      media="(min-width: 1024px)"
+      srcset="{% getUrl image | resize({ width: 2500, height: 628 }) | jpeg %}"
+      type="image/jpeg"
+    />
+    <img
+      src="{% getUrl image | resize({ width: 2500, height: 628 }) | jpeg %}"
+      alt="library"
+      width="1920"
+      height="482"
+      decoding="async"
+    />
+  </picture>
+</div>
+
+<!-- ============================================ -->
+<!--                Post Content                  -->
+<!-- ============================================ -->
+
+<div id="single-article">
+  <div class="cs-container">
+    <article class="cs-article-post">
+      <!-- <picture class="cs-article-image">
+        <source
+          media="(max-width: 600px)"
+          srcset="{% getUrl image | resize({ width: 576, height: 400 }) | avif %}"
+          type="image/avif"
+        />
+        <source
+          media="(max-width: 600px)"
+          srcset="{% getUrl image | resize({ width: 576, height: 400 }) | webp %}"
+          type="image/webp"
+        />
+        <source
+          media="(max-width: 600px)"
+          srcset="{% getUrl image | resize({ width: 576, height: 400 }) | jpeg %}"
+          type="image/jpeg"
+        />
+        <source
+          media="(max-width: 1024px)"
+          srcset="{% getUrl image | resize({ width: 1600, height: 614 }) | avif %}"
+          type="image/avif"
+        />
+        <source
+          media="(max-width: 1024px)"
+          srcset="{% getUrl image | resize({ width: 1600, height: 614 }) | webp %}"
+          type="image/webp"
+        />
+        <source
+          media="(max-width: 1024px)"
+          srcset="{% getUrl image | resize({ width: 1600, height: 614 }) | jpeg %}"
+          type="image/jpeg"
+        />
+        <source
+          media="(min-width: 1024px)"
+          srcset="{% getUrl image | resize({ width: 1600, height: 800 }) | avif %}"
+          type="image/avif"
+        />
+        <source
+          media="(min-width: 1024px)"
+          srcset="{% getUrl image | resize({ width: 1600, height: 800 }) | webp %}"
+          type="image/webp"
+        />
+        <source
+          media="(min-width: 1024px)"
+          srcset="{% getUrl image | resize({ width: 1600, height: 800 }) | jpeg %}"
+          type="image/jpeg"
+        />
+        <img
+          src="{% getUrl image | resize({ width: 1600, height: 800 }) | jpeg %}"
+          alt="{{ alt }}"
+          width="800"
+          height="400"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+      </picture> -->
+      <div class="cs-article-group">
+        <h1 class="cs-article-title">{{ title }}</h1>
+        <div class="cs-author-group">
+          <picture class="cs-author-img">
+            <img
+              src="/assets/svgs/profile.svg"
+              alt="Profile icon"
+              width="32"
+              height="32"
+              decoding="async"
+              loading="lazy"
+              aria-hidden="true"
+            />
+          </picture>
+          <span class="cs-author-name"
+            ><a href="/">{{ author }}</a> | <a href="/about">About</a> |
+            <a href="/areas">Areas</a> | <a href="/residential">Services</a> |
+            <a href="/residential/roof-repairs">Repairs</a> |
+            <a href="/residential/roof-replacements">Replacements</a> |
+            <a href="/contact">Contact</a></span
+          >
+          <span aria-hidden="true" class="cs-dot"></span>
+          <span class="cs-date">{{ date | postDate }}</span>
+        </div>
+      </div>
+      <section class="cs-article-content">{{ content | safe }}</section>
+    </article>
+    <p><a href="/legal-disclaimer">RoofingServe.com Legal Disclaimer</a></p>
+  </div>
+
+  {% include 'components/featured-posts.html' %}
+</div>
+
+<!-- ============================================ -->
+<!--                   Services                   -->
+<!-- ============================================ -->
+
+<section id="services-343">
+  <div class="cs-container">
+    <div class="cs-content">
+      <span class="cs-topper">Our Services</span>
+      <h2 class="cs-title">We Offer Roofing Services Nationwide</h2>
+      <p class="cs-text">
+        We provide <a href="/residential">roofing services</a> that cover more
+        than just repairs when disaster strikes.
+        <a href="/">RoofingServe</a> connects you with roofing specialists
+        <a href="/areas">nationwide</a> who handle everything from proactive
+        inspections that catch problems early to full-scale replacements that
+        transform aging roofs into long-term exterior protection. Our network
+        includes specialists experienced in both residential and commercial
+        roofing projects, ensuring you get the right expertise for your specific
+        property type. Learn more <a href="/about">about us</a>.
+      </p>
+    </div>
+    <ul class="cs-card-group">
+      <li class="cs-item">
+        <picture class="cs-picture">
+          <source
+            media="(max-width: 600px)"
+            srcset="/assets/images/best-roof-repair-services.png"
+          />
+          <source
+            media="(min-width: 601px)"
+            srcset="/assets/images/best-roof-repair-services.png"
+          />
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/assets/images/best-roof-repair-services.png"
+            alt="{{ service }} information"
+            width="413"
+            height="240"
+            aria-hidden="true"
+          />
+        </picture>
+        <a href="/residential/roof-repairs" class="cs-link"
+          ><h3 class="cs-h3">Roof Repairs</h3></a
+        >
+        <p class="cs-item-text">
+          Call us today and schedule your repair service!
+        </p>
+      </li>
+      <li class="cs-item">
+        <picture class="cs-picture">
+          <source
+            media="(max-width: 600px)"
+            srcset="/assets/images/best-roof-replacement-services.jpg"
+          />
+          <source
+            media="(min-width: 601px)"
+            srcset="/assets/images/best-roof-replacement-services.jpg"
+          />
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/assets/images/best-roof-replacement-services.jpg"
+            alt="information on {{ service }}"
+            width="413"
+            height="240"
+            aria-hidden="true"
+          />
+        </picture>
+        <a href="/residential/roof-replacements" class="cs-link"
+          ><h3 class="cs-h3">Roof Replacements</h3></a
+        >
+        <p class="cs-item-text">
+          Call us today to tell us what material you want for your new roof!
+        </p>
+      </li>
+    </ul>
+    <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid"
+      >Call Us: {{ client.phoneFormatted }}</a
+    >
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!--                 Side By Side                 -->
+<!-- ============================================ -->
+
+<section id="RPsbs-313">
+  <div class="cs-container">
+    <!-- Left Image Section -->
+    <div class="cs-image-group map-1834">
+      <div class="cs-background">
+        <iframe
+          loading="lazy"
+          src="https://www.google.com/maps/d/u/0/embed?mid=1k7wgxW54ctxxOwuGSDnSpTrJjERzePw&ehbc=2E312F&noprof=1"
+          width="600"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+      <!-- <div class="cs-container">
+        <ul class="cs-card-group">
+            {% if collections.service | length == 0 %}
+            <p>More service coverage coming soon!</p>
+            {% else %}  {%- for service in collections.service | reverse -%}
+            <li class="cs-item">
+                <a href="{{ service.url }}" class="cs-li-link cs-drop-link"
+                  >{{ service.data.service }} &#8594;</a
+                >
+            </li>
+            {%- endfor -%}{% endif %}
+        </ul>
+    </div> -->
+    </div>
+    <!-- Right Content Section-->
+    <div class="cs-content">
+      <h2 class="cs-title">Connect with Your Residential Roofer</h2>
+      <div class="cs-text">
+        Every contractor in our network has been selected based on experience,
+        service quality, and local availability. Call with your ZIP code ready
+        and you'll be speaking with a trusted roofer in seconds—no guesswork, no
+        pressure, no confusion. From roof repairs and replacements to
+        inspections and storm damage services, we'll match you with your local
+        roofing expert today once you <a href="/contact">get in touch</a>.
+      </div>
+      <div class="cs-quote">
+        <div class="cs-quote-text">
+          Residential Roofing Areas We Serve:
+          <ul>
+            {% if collections.location | length == 0 %}
+            <p>Coming soon</p>
+            {% else %} {%- for location in collections.location | reverse -%}
+            <li>
+              <a href="{{ location.url }}" class="cs-li-link cs-drop-link"
+                >{{ location.data.location }}</a
+              >{%- endfor -%}{% endif %}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid"
+        >{{ client.phoneFormatted }}</a
+      >
+    </div>
+  </div>
+</section>
+{% include 'sections/cta.html' %} {% endblock %}

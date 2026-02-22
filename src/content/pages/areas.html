@@ -1,0 +1,213 @@
+---
+title: "Areas We Serve | RoofingServe"
+description: "Areas RoofingServe helps."
+permalink: "/areas/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | avif %}"/>
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 482, height: 536 }) | avif %}"/>
+    <link rel="stylesheet" href="/assets/css/about.css">
+    <link rel="stylesheet" href="/assets/css/critical.css" />
+    <link rel="stylesheet" href="/assets/css/projects.css">
+
+        <!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
+    {% if client.isProduction %}
+        <link rel="preload" href="/assets/css/local.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet" href="/assets/css/local.css">
+        </noscript>
+
+    {% else %}
+        <link rel="stylesheet" href="/assets/css/local.css" />
+    {% endif %}
+    {% include "components/home-schema.html" %}
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <span class="cs-int-title">Areas We Serve</span>
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Home</a>
+                <a href="/areas/" class="cs-link cs-active">Areas</a>
+            </div>
+            <br>
+            <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+        </div>
+        <!--Background Image-->
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" alt="areas we serve" width="1920" height="482" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+
+        <!-- ============================================ -->
+    <!--             Side By Side Reverse             -->
+    <!-- ============================================ -->
+
+    <section id="RPsbsr-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group">
+                <picture class="cs-picture cs-picture1">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="roofingserve areas" width="522" height="581" loading="lazy" decoding="async">
+                </picture>
+                <picture class="cs-picture cs-picture2">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 366, height: 354 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 366, height: 354 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 366, height: 354 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 600, height: 578 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 600, height: 578 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 600, height: 578 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | jpeg %}" alt="roofingserve areas" width="390" height="376" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <span class="cs-topper">areas</span>
+                <h2 class="cs-title">
+                   We Offer Roofing Services Nationwide
+                </h2>
+                <p class="cs-text">
+RoofingServe operates as a professional connection service bridging the gap between homeowners who need <a href="/blog">roofing expertise</a> and the <a href="/residential">best available contractors</a> in their region. We've spent over 15 years building relationships with established <a href="/">roofing companies</a> across every state of the USA, personally vetting each one before they join our established roofing referral network.
+                </p>
+                <p class="cs-text">Our nationwide reach to our customers means roofing expertise specific to your local area. That's the <a href="/">RoofingServe</a> difference when it comes to <a href="/residential/roof-repairs">roof repairs</a> and <a href="/residential/roof-replacements">roof replacements</a> across the USA.
+</p>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Now: {{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+            <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="RPsbs-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group map-1834">
+    <div class="cs-background">
+        <iframe loading="lazy" src="https://www.google.com/maps/d/u/0/embed?mid=1k7wgxW54ctxxOwuGSDnSpTrJjERzePw&ehbc=2E312F&noprof=1" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <!-- <div class="cs-container">
+        <ul class="cs-card-group">
+            {% if collections.service | length == 0 %}
+            <p>More service coverage coming soon!</p>
+            {% else %}  {%- for service in collections.service | reverse -%}
+            <li class="cs-item">
+                <a href="{{ service.url }}" class="cs-li-link cs-drop-link"
+                  >{{ service.data.service }} &#8594;</a
+                >
+            </li>
+            {%- endfor -%}{% endif %}
+        </ul>
+    </div> -->
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <h2 class="cs-title">
+                    Areas
+                </h2>
+                <div class="cs-quote">
+                    <div class="cs-quote-text">
+                        Residential Roofing Areas We Serve:
+                        <ul>
+                {% if collections.location | length == 0 %}
+                <p>Coming soon</p>
+              {% else %}  {%- for location in collections.location | reverse -%}
+              <li>
+                <a href="{{ location.url }}" class="cs-li-link cs-drop-link"
+                  >{{ location.data.location }}</a
+                >{%- endfor -%}{% endif %}</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+<!--                   Services                   -->
+<!-- ============================================ -->
+
+<section id="services-343">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">Our Services</span>
+            <h2 class="cs-title">Roofing Services We offer Nationwide</h2>
+            <p class="cs-text">
+                Whether you need a local <a href="/blog">roofing resource</a> for your specific property type or <a href="/residential">residential roofing</a> project, or on-site routine maintenance that extends roof lifespan, <a href="/">RoofingServe</a> delivers complete roofing services to regions nationwide—not patchwork fixes that fail next season. Our expert guides cover everything from <a href="/blog/residential-roof-upgrade-benefits">the benfits of a residential roof upgrade</a> to providing information on <a href="/blog/what-does-a-roofing-contractor-do">what a roofing contractor does</a>. So if you need roofing help today, read further on our roofing guides, or <a href="/contact">talk to a local expert</a> in your area today! 
+            </p>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-repair-services.png" alt="roof service areas" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-repairs" class="cs-link"><h3 class="cs-h3">Roof Repairs</h3></a>
+                    <p class="cs-item-text">
+                        Connect with verified roof repair specialists in your area. Licensed professionals for leak fixes, storm damage, and emergency repairs. Get matched in seconds. Dial our number and provide your local ZIP code. We'll instantly connect you with a certified roof repairs specialist who serves your neighborhood—no waiting, no hassle.
+                    </p>
+                
+            </li>
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-replacement-services.jpg" alt="roof areas" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-replacements" class="cs-link"><h3 class="cs-h3">Roof Replacements</h3></a>
+                    <p class="cs-item-text">
+                        Roof replacement isn't just a major expense—it's one of the most critical investments you'll make in your home's long-term protection, energy efficiency, and property value. Unlike repairs addressing isolated problems, full roof replacement involves removing your entire existing roofing system down to the decking and installing a complete new assembly engineered to last 20-50+ years depending on materials chosen.
+                    </p>
+        </ul>
+        <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
+    </div>
+</section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

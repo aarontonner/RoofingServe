@@ -1,0 +1,26 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "RoofingServe",
+    "url": "{{ client.domain }}",
+    "description": "Instant roofing contractor connection service",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ client.address.line1 }}",
+      "addressLocality": "{{ client.address.city }}",
+      "addressRegion": "{{ client.address.state }}",
+      "postalCode": "{{ client.address.zip }}"
+    },
+    "areaServed": {
+      "@type": "State",
+      "name": ["Texas", "Florida"]
+    },
+    "telephone": "{{ client.phoneFormatted }}",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "{{ client.phoneFormatted }}",
+      "contactType": "customer service"
+    }
+  }
+</script>

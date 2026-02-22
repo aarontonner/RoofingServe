@@ -1,0 +1,301 @@
+---
+title: "About | RoofingServe"
+description: "About roofing serve."
+permalink: "/about/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | avif %}"/>
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 482, height: 536 }) | avif %}"/>
+    <link rel="stylesheet" href="/assets/css/about.css">
+    <link rel="stylesheet" href="/assets/css/critical.css" />
+    <link rel="stylesheet" href="/assets/css/projects.css">
+
+        <!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
+    {% if client.isProduction %}
+        <link rel="preload" href="/assets/css/local.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet" href="/assets/css/local.css">
+        </noscript>
+
+    {% else %}
+        <link rel="stylesheet" href="/assets/css/local.css" />
+    {% endif %}
+    {% include "components/home-schema.html" %}
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <span class="cs-int-title">About Us</span>
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Home</a>
+                <a href="/about/" class="cs-link cs-active">About Us</a>
+            </div>
+            <br>
+            <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+        </div>
+        <!--Background Image-->
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" alt="library" width="1920" height="482" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+    <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="RPsbs-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group">
+                <picture class="cs-picture cs-picture1">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="about roofingserve" width="522" height="581" decoding="async">
+                </picture>
+                <picture class="cs-picture cs-picture2">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 366, height: 354 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 366, height: 354 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 366, height: 354 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 600, height: 578 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 600, height: 578 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 600, height: 578 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 780, height: 752 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 780, height: 752 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 780, height: 752 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/best-roof-repair-services.png" | resize({ width: 780, height: 752 }) | jpeg %}" alt="about roofingserve" width="390" height="376" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <span class="cs-topper">About Us</span>
+                <h2 class="cs-title">About RoofingServe: Nationwide Roofing Connections Built on Trust</h2>
+                <p class="cs-text">
+                    <a href="/">RoofingServe</a> exists because homeowners across America face the same frustrating problem: when your roof needs attention, figuring out who to call shouldn't be harder than the actual <a href="/residential/roof-repairs">roof repair</a>. We are a nationwide dispatch and connection service built specifically to link property owners with certified local roofing professionals who can solve their problems correctly.
+                </p>
+                <p class="cs-text">
+                    When you <a href="/contact">contact</a> RoofingServe, you don't spend days comparing websites, reading suspicious reviews, or wondering if the contractor who answers actually knows what they're doing. You provide your ZIP code, describe your roofing situation, and we immediately connect you with qualified professionals serving your specific area who are available to respond. Our entire operation is designed around one goal: getting you from uncertainty to solution as fast as possible.
+                </p>
+                <p class="cs-text">
+                    We are not a franchise with cookie-cutter approaches. We are not a lead farm selling your information to the highest bidder. We are not a marketing company pretending to be <a href="/">roofing experts</a>. We're a dedicated team that understands the stress of roofing problems—whether it's water dripping into your living room, storm damage threatening your home's structure, or simply needing honest answers about whether your <a href="/blog/residential-roof-upgrade-benefits">aging roof</a> can last another season.
+                </p>
+                <div class="cs-quote">
+                    <div class="cs-quote-text">
+                        Residential Roofing Areas We Serve:
+                        <ul>
+                {% if collections.location | length == 0 %}
+                <p>Coming soon</p>
+              {% else %}  {%- for location in collections.location | reverse -%}
+              <li>
+                <a href="{{ location.url }}" class="cs-li-link cs-drop-link"
+                  >{{ location.data.location }}</a
+                >{%- endfor -%}{% endif %}</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Now: {{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+
+        <!-- ============================================ -->
+    <!--             Side By Side Reverse             -->
+    <!-- ============================================ -->
+
+    <section id="RPsbsr-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group">
+                <picture class="cs-picture cs-picture1">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="roofingserve company info" width="522" height="581" loading="lazy" decoding="async">
+                </picture>
+                <picture class="cs-picture cs-picture2">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 366, height: 354 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 366, height: 354 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 366, height: 354 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 600, height: 578 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 600, height: 578 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 600, height: 578 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 780, height: 752 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 780, height: 752 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 780, height: 752 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 780, height: 752 }) | jpeg %}" alt="roofingserve company" width="390" height="376" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <span class="cs-topper">what we do</span>
+                <h2 class="cs-title">
+                    How Our Nationwide Network Actually Works
+                </h2>
+                <p class="cs-text">
+RoofingServe operates as a professional connection service bridging the gap between homeowners who need <a href="/blog">roofing expertise</a> and the <a href="/residential">best available contractors</a> in their region. We've spent over 15 years building relationships with established <a href="/">roofing companies</a> across every state, personally vetting each one before they join our referral network.
+                </p>
+                <p class="cs-text">
+When you contact us:
+<ul><li>
+    Your location determines the match - ZIP code routing connects you with contractors who actually serve your area and understand local building codes, climate challenges, and permit requirements
+</li>
+<li>You speak with nearby professionals, not distant call centers - Direct connection to contractors who will physically show up at your property, not sales representatives reading scripts from another state
+</li>
+<li>You receive priority response from established companies - Our network partners prioritize RoofingServe connections because we send them homeowners who've already been pre-qualified as serious about solving their roofing problems
+</li>
+<li>You skip the contractor lottery completely - No more gambling on random Google results, door-knockers after storms, or companies with impressive websites but no actual local presence
+
+</li>
+</ul>
+                </p>
+                <p class="cs-text">Our <a href="/areas">nationwide</a> reach means regional expertise. A contractor perfect for hurricane-prone coastal Florida understands different challenges than one serving hail-prone Oklahoma or snow-heavy Montana. We don't connect you with generic roofers—we connect you with professionals who've solved problems identical to yours hundreds of times in conditions matching your climate.
+</p>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Now: {{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+            <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="RPsbs-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group map-1834">
+    <div class="cs-background">
+        <iframe loading="lazy" src="https://www.google.com/maps/d/u/0/embed?mid=1k7wgxW54ctxxOwuGSDnSpTrJjERzePw&ehbc=2E312F&noprof=1" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <!-- <div class="cs-container">
+        <ul class="cs-card-group">
+            {% if collections.service | length == 0 %}
+            <p>More service coverage coming soon!</p>
+            {% else %}  {%- for service in collections.service | reverse -%}
+            <li class="cs-item">
+                <a href="{{ service.url }}" class="cs-li-link cs-drop-link"
+                  >{{ service.data.service }} &#8594;</a
+                >
+            </li>
+            {%- endfor -%}{% endif %}
+        </ul>
+    </div> -->
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <h2 class="cs-title">
+                    Connect with Your Residential Roofer
+                </h2>
+                <div class="cs-text">
+                    Every contractor in our network has been selected based on experience, service quality, and local availability. Call with your ZIP code ready and you'll be speaking with a trusted roofer in seconds—no guesswork, no pressure, no confusion. From roof repairs and replacements to inspections and storm damage services, we'll match you with your local roofing expert today.
+                </div>
+                <div class="cs-quote">
+                    <div class="cs-quote-text">
+                        Residential Roofing Areas We Serve:
+                        <ul>
+                {% if collections.location | length == 0 %}
+                <p>Coming soon</p>
+              {% else %}  {%- for location in collections.location | reverse -%}
+              <li>
+                <a href="{{ location.url }}" class="cs-li-link cs-drop-link"
+                  >{{ location.data.location }}</a
+                >{%- endfor -%}{% endif %}</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+<!--                   Services                   -->
+<!-- ============================================ -->
+
+<section id="services-343">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">Our Services</span>
+            <h2 class="cs-title">Complete Residential Roofing Services</h2>
+            <p class="cs-text">
+                <a href="/">Professional roofing</a> services should cover more than just repairs when disaster strikes. Whether you're a homeowner protecting your home's exterior or managing a property that needs reliable maintenance, comprehensive roofing solutions matter. RoofingServe connects you with the best contractors <a href="/areas">nationwide</a> who handle everything from proactive inspections that catch problems early to full-scale replacements that transform aging roofs into long-term exterior protection. Our network includes specialists experienced in both residential and commercial roofing projects, ensuring you get the right <a href="/blog">roofing expertise</a> for your specific property type. From routine maintenance that extends roof lifespan to urgent storm response when minutes count, the roofing pro's we match you with deliver complete solutions—not patchwork fixes that fail next season. Looking for professional roofing advice? Our blog covers in-depth expert guides on everything from <a href="/blog/residential-roof-upgrade-benefits">the benfits of a residential roof upgrade</a> to providing information on <a href="/blog/what-does-a-roofing-contractor-do">what a roofing contractor does</a>. So if you need roofing help today, read further on our roofing guides, or talk to a local expert in your area today! 
+            </p>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-repair-services.png" alt="roof service" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-repairs" class="cs-link"><h3 class="cs-h3">Roof Repairs</h3></a>
+                    <p class="cs-item-text">
+                        Connect with verified roof repair specialists in your area. Licensed professionals for leak fixes, storm damage, and emergency repairs. Get matched in seconds. Dial our number and provide your local ZIP code. We'll instantly connect you with a certified roof repairs specialist who serves your neighborhood—no waiting, no hassle.
+                    </p>
+                
+            </li>
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-replacement-services.jpg" alt="roof service" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-replacements" class="cs-link"><h3 class="cs-h3">Roof Replacements</h3></a>
+                    <p class="cs-item-text">
+                        Roof replacement isn't just a major expense—it's one of the most critical investments you'll make in your home's long-term protection, energy efficiency, and property value. Unlike repairs addressing isolated problems, full roof replacement involves removing your entire existing roofing system down to the decking and installing a complete new assembly engineered to last 20-50+ years depending on materials chosen.
+                    </p>
+        </ul>
+        <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
+    </div>
+</section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

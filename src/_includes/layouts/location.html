@@ -1,0 +1,897 @@
+{% extends "layouts/base.html" %}
+
+{% block head %}
+ <!-- Critical styles are loaded first -->
+    <link rel="stylesheet" href="/assets/css/critical.css" />
+    <link rel="stylesheet" href="/assets/css/projects.css">
+
+        <!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
+    {% if client.isProduction %}
+        <link rel="preload" href="/assets/css/local.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet" href="/assets/css/local.css">
+        </noscript>
+
+    {% else %}
+        <link rel="stylesheet" href="/assets/css/local.css" />
+    {% endif %}
+
+    <!-- To ensure proper validation, prevent errors, and encourage developers to check, schema's are an opt-in feature. They're very bespoke and requires some customising  -->
+    <!-- Uncomment the code below to enable Structured Data, and test it when you deploy to Netlify - https://developers.google.com/search/docs/appearance/structured-data -->
+    {% include "components/location-schema.html" %}
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <h1 class="cs-int-title">{{ h1Title }}</h1>
+            
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Home</a>
+                <a href="/residential" class="cs-link">Residential</a>
+                <a href="/residential/{{ url | slugify }}/" class="cs-link cs-active">{{ location }}</a>
+            </div>
+            <br>
+            <p class="cs-text-banner">
+                    {{ description }}
+                </p>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+        </div>
+        <!--Background Image-->
+
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" alt="residential roofer {{ location }}" width="1920" height="482" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+   <!-- ============================================ -->
+<!--                 Why Choose                   -->
+<!-- ============================================ -->
+
+<section id="why-choose-892">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">ready when you need us</span>
+            <h2 class="cs-title">Your 3 Steps to Rapid Roofing in {{ location }}</h2>
+            <p class="cs-text">
+               Finding a trustworthy roofing contractor in {{ location }} shouldn't be complicated. Here's how we make it easy:
+            </p>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                <img class="cs-icon" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Fballs1.svg" loading="lazy" decoding="async" alt="roofing {{ location }}" width="48" height="48" aria-hidden="true">
+                <!-- Text Grouped For Flexbox-->
+                <div class="cs-text-group">
+                    <h3 class="cs-h3">Step 1: Call {{ location }} RoofingServe & Enter Your ZIP Code</h3>
+                    <p class="cs-item-text">
+                       Dial our number and provide your {{ location }} ZIP code. We'll instantly connect you with a certified roofer who serves your neighborhood—no waiting, no hassle.
+                    </p>
+                </div>
+            </li>
+            <li class="cs-item">
+                <img class="cs-icon" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Fballs2.svg" loading="lazy" decoding="async" alt="roofing company in {{ location }}" width="48" height="48" aria-hidden="true">
+                <!-- Text Grouped For Flexbox-->
+                <div class="cs-text-group">
+                    <h3 class="cs-h3">Step 2: Speak Directly to a {{ location }} Roof Specialist</h3>
+                    <p class="cs-item-text">
+                        You'll speak directly with a qualified {{ location }} roofing professional who's ready to discuss your project. Whether you need a roof inspection, repair estimate, or replacement quote, they'll answer your questions right away.
+                    </p>
+                </div>
+            </li>
+            <li class="cs-item">
+                <img class="cs-icon" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Fballs3.svg" loading="lazy" decoding="async" alt="affordable roofing services {{ location }}" width="48" height="48" aria-hidden="true">
+                <!-- Text Grouped For Flexbox-->
+                <div class="cs-text-group">
+                    <h3 class="cs-h3">Step 3: Schedule Your {{ location }} Roofing service</h3>
+                    <p class="cs-item-text">
+                        Your <a href="/about">{{ location }} roofing team </a> will visit your property to assess the work and get started. Our quick-response system helps you address problems before they become expensive emergencies.
+                    </p>
+                </div>
+            </li>
+        </ul>
+        <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+        <!--Floating Arrow Graphic-->
+        <img class="cs-floater" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2Forange-arrow.svg" alt="roofing contractor {{ location }}" loading="lazy" decoding="async" aria-hidden="true">
+    </div>
+</section> 
+
+        <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="RPsbs-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group">
+                <picture class="cs-picture cs-picture1">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/residential-roofing-services.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="Residential Roofing in {{ location }}" width="522" height="581" loading="lazy" decoding="async">
+                </picture>
+                <picture class="cs-picture cs-picture2">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 366, height: 354 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 366, height: 354 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 366, height: 354 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 600, height: 578 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 600, height: 578 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 600, height: 578 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 780, height: 752 }) | jpeg %}" alt="Residential Roofing services {{ location }}" width="390" height="376" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <h2 class="cs-title">
+                    {{ h21 }}
+                </h2>
+                <div class="cs-text">
+                    {{ p1 | markdown | safe }}
+                </div>
+                <div class="cs-quote cs-quote-text">
+                    {{ surroundingAreas | markdown | safe }}
+                </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!--             Side By Side Reverse             -->
+    <!-- ============================================ -->
+
+    <section id="RPsbsr-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group">
+                <picture class="cs-picture cs-picture1">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/roof-repair-contractor.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="roof repair contractor {{ location }}" width="522" height="581" loading="lazy" decoding="async">
+                </picture>
+                <picture class="cs-picture cs-picture2">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 366, height: 354 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 366, height: 354 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 366, height: 354 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 600, height: 578 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 600, height: 578 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 600, height: 578 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 780, height: 752 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 780, height: 752 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 780, height: 752 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/roof-repair-services.png" | resize({ width: 780, height: 752 }) | jpeg %}" alt="roofing repair services {{ location }}" width="390" height="376" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <h2 class="cs-title">
+                    {{ h22 }}
+                </h2>
+                <div class="cs-text">
+                    {{ p2 | markdown | safe }}
+                    </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+            <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="RPsbs-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group">
+                <picture class="cs-picture cs-picture1">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/roof-replacement-contractor.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="roof replacement contractor {{ location }}" width="522" height="581" loading="lazy" decoding="async">
+                </picture>
+                <picture class="cs-picture cs-picture2">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 366, height: 354 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 366, height: 354 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 366, height: 354 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 600, height: 578 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 600, height: 578 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 600, height: 578 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 780, height: 752 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 780, height: 752 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 780, height: 752 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/roof-replacement-services.png" | resize({ width: 780, height: 752 }) | jpeg %}" alt="roof replacement services {{ location }}" width="390" height="376" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <h2 class="cs-title">
+                    {{ h23 }}
+                </h2>
+                <div class="cs-text">
+                    {{ p3 | markdown | safe }}
+                </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+<!-- ============================================ -->
+<!--                     CTA                      -->
+<!-- ============================================ -->
+
+<section id="cta-697">
+    <div class="cs-container">
+        <div class="cs-content">
+            <h2 class="cs-title">Get in touch with a {{ location }} roofing company today</h2>
+            <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Now: {{ client.phoneFormatted }}</a>
+        </div>
+    </div>
+    <!--SVG Waves Background-->
+    <img class="cs-background" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2Fwaves-3.svg" alt="emergency roofing company {{ location }}" width="1920" height="318" loading="lazy" decoding="async" aria-hidden="true">
+</section>
+                                
+
+<!-- ============================================ -->
+<!--                   Services                   -->
+<!-- ============================================ -->
+
+<section id="services-343">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">Our Services</span>
+            <h2 class="cs-title">Complete Roofing Services in {{ location }}</h2>
+            <p class="cs-text">
+                Professional roofing services in {{ location }} should cover more than just repairs when disaster strikes. Whether you're a homeowner protecting your home's exterior or managing a property that needs reliable maintenance, comprehensive roofing solutions matter. RoofingServe connects you with the best roofing contractors {{ location }} who handle everything from proactive inspections that catch problems early to full-scale replacements that transform aging roofs into long-term exterior protection. Our network includes specialists experienced in both residential and commercial roofing projects, ensuring you get the right expertise for your specific property type. From routine maintenance that extends roof lifespan to urgent storm response when minutes count, the {{ location }} roofing pro's we match you with deliver complete solutions—not patchwork fixes that fail next season.
+            </p>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-repair-services.png" alt="best roof repairs {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-repairs" class="cs-link"><h3 class="cs-h3">Roof Repairs</h3></a>
+                    <p class="cs-item-text">
+                        Get the best roof repair services in {{ location }}. Call us today and schedule your repair service!
+                    </p>
+                
+            </li>
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-replacement-services.jpg" alt="best roof replacements {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-replacements" class="cs-link"><h3 class="cs-h3">Roof Replacements</h3></a>
+                    <p class="cs-item-text">
+                        Get the best residential roof replacement services in {{ location }}. Call us today to tell us what material you want for your new roof!
+                    </p>
+        </ul>
+        <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                   Types                   -->
+<!-- ============================================ -->
+
+<section id="services-342">
+    <div class="cs-container">
+        <div class="cs-content">
+            <h2 class="cs-title">Roofing Materials That Withstand {{ location }} Weather</h2>
+            <p class="cs-text">
+               The extreme climates in {{ location }} demands durable roofing materials engineered for punishment—scorching 100°+ summer heat, sudden hailstorms, high humidity, and hurricane-force winds (and as of today in 2026, now we need to worry about snow and ice!). The {{ location }} roofers in our network install only proven materials that perform in these conditions: impact-resistant asphalt shingles rated for hail and wind damage, architectural shingles offering superior durability and curb appeal, metal roofing systems that reflect heat and last 50+ years, and advanced composite materials combining strength with energy efficiency. {{ location }} roofs face challenges most regions never see, which is why material selection matters as much as roof installation quality. The roofing professionals we connect you with understand which products deliver the best ROI for {{ location }} homes—balancing upfront cost, lifespan, energy savings, and storm resistance. Whether you prefer traditional three-tab shingles, designer architectural styles, or modern metal panels, you'll get expert guidance on materials that protect your investment without compromising your budget or home's aesthetic.
+            </p>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/architectural-asphalt-shingles.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/architectural-asphalt-shingles.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/architectural-asphalt-shingles.png" alt="Architectural Asphalt Shingle roofer {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Architectural Asphalt Shingles</h3>
+                    <p class="cs-item-text">
+                        Multi-layered dimensional shingles offering superior wind resistance (up to 130 mph) and impact ratings. Best for: Residential {{ location }} asphalt roofing needing durability, curb appeal, and 25-30 year lifespan at moderate cost.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/standing-seam-metal-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/standing-seam-metal-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/standing-seam-metal-roofing.png" alt="standing seam metal roofing {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Metal Roofing (Standing Seam)</h3>
+                    <p class="cs-item-text">
+                        Interlocking vertical panels that expand/contract with temperature, reflecting heat to cut cooling costs by 25%. Best for: Long-term investment (50+ years), modern aesthetics, energy efficiency, and maximum hail/wind protection for your {{ location }} metal roofing needs.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/corrugated-metal-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/corrugated-metal-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/corrugated-metal-roofing.png" alt="corrugated metal roofing contractor {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Metal Roofing (Corrugated/R-Panel)</h3>
+                    <p class="cs-item-text">
+                        Exposed fastener {{ location }} corrugated metal roofing panels offering excellent durability at lower cost than standing seam. Best for: Barns, shops, agricultural buildings, and budget-conscious residential projects prioritizing longevity over aesthetics.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/clay-conrete-tile-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/clay-conrete-tile-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/clay-conrete-tile-roofing.png" alt="clay and conrete tile roofer in {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Clay and Concrete Tile Roofing</h3>
+                    <p class="cs-item-text">
+                       Heavy, fire-resistant tile roofing in {{ location }} that withstand extreme heat and last 50-100 years. Best for: Spanish/Mediterranean style homes, properties in high-fire-risk areas, and homeowners prioritizing authentic appearance and minimal maintenance.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/slate-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/slate-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/slate-roofing.png" alt="composite slate roofing contractor {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Synthetic Slate/Composite Shingles</h3>
+                    <p class="cs-item-text">
+                        Engineered roofing materials mimicking natural slate's appearance without the weight or cost. Best for: Upscale homes wanting premium aesthetics, impact resistance, and 50+ year performance without structural reinforcement requirements for composite shingle roofing {{ location }}.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/thermoplastic-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/thermoplastic-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/thermoplastic-roofing.png" alt="TPO (Thermoplastic Polyolefin) roofing {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">TPO (Thermoplastic Polyolefin)</h3>
+                    <p class="cs-item-text">
+                        Heat-welded white membrane reflecting UV rays to keep buildings cool. Best for: Low-slope and flat residential roofs, modern homes, and energy-conscious projects needing 20-30 year flat roofing installation {{ location }}.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/modified-bitumen-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/modified-bitumen-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/modified-bitumen-roofing.png" alt="Modified Bitumen roofing {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Modified Bitumen Roofing</h3>
+                    <p class="cs-item-text">
+                        Multi-layer rubber-asphalt roofing membrane applied with heat or adhesive for superior waterproofing. Best for: Flat or low-slope roofs on additions, garages, porches, and commercial applications requiring puncture resistance in {{ location }}.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/rubber-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/rubber-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/rubber-roofing.png" alt="EPDM Rubber roofers {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">EPDM Rubber Roofing</h3>
+                    <p class="cs-item-text">
+                        Durable synthetic rubber roof membrane resistant to ozone, UV rays, and temperature extremes. Best for: Flat residential roofing in {{ location }}, eco-friendly projects (recyclable material), and cost-effective flat roof replacement lasting 20-25 years.
+                    </p>
+                <!-- </a> -->
+            </li>
+            <li class="cs-item">
+                <!-- <a href="" class="cs-link"> -->
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/impact-resistant-shingle-roofing.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/impact-resistant-shingle-roofing.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/impact-resistant-shingle-roofing.png" alt="Impact-Resistant Shingles roofing {{ location }}" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Impact-Resistant Shingles (Class 4)</h3>
+                    <p class="cs-item-text">
+                        Specially reinforced asphalt shingles meeting UL 2218 Class 4 impact standards, often qualifying for insurance discounts. Best for: Hail-prone areas in {{ location }}, homes in high-wind zones, and maximizing insurance savings (up to 30% premium reduction).
+                    </p>
+                <!-- </a> -->
+            </li>
+        </ul>
+        <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Roofing Helpline: {{ client.phoneFormatted }}</a>
+    </div>
+    
+</section>
+                                
+
+<!-- ============================================ -->
+<!--                  More Content                -->
+<!-- ============================================ -->
+
+<section id="services-1666">
+    <div class="cs-container">
+        <div class="cs-image-group">
+            <picture class="cs-picture">
+                <!--Mobile Image-->
+                <source media="(max-width: 600px)" srcset="/assets/images/new-roof-installation-services.png">
+                <!--Tablet and above Image-->
+                <source media="(min-width: 601px)" srcset="/assets/images/new-roof-installation-services.png">
+                <img loading="lazy" decoding="async" src="/assets/images/new-roof-installation-services.png" alt="new roof installation services {{ location }}" width="605" height="690">
+            </picture>
+            <!--SVG Graphic-->
+            <img class="cs-floater" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/white-swirl.svg" alt="roof installtions {{ location }}" loading="lazy" decoding="async" height="710" aria-hidden="true" width="690">
+        </div>
+        <div class="cs-content">
+            <h2 class="cs-title"> {{ h24 }}</h2>
+            <div class="cs-text">
+                {{ p4 | markdown | safe }}
+            </div>
+            <!-- <ul class="cs-faq-group">
+                <li class="cs-faq-item active">
+                    <button class="cs-button">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/computer-gold.svg" alt="icon" width="32" height="32">
+                        <span class="cs-button-text">
+                            don't know yet
+                        </span>
+                        <span class="cs-indicator" aria-hidden="true"></span>
+                    </button>
+                    <p class="cs-item-p">
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quod sapiente placeat enim molestias quam, illum ullam ipsa repellat, necessitatibus quis cumque voluptatum nesciunt. Quia possimus est in recusandae saepe nostrum.
+                    </p>
+                </li>
+                <li class="cs-faq-item">
+                    <button class="cs-button">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/calendar-gold.svg" alt="icon" width="32" height="32">
+                        <span class="cs-button-text">
+                            Hybrid e-Training
+                        </span>
+                        <span class="cs-indicator" aria-hidden="true"></span>
+                    </button>
+                    <p class="cs-item-p">
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quod sapiente placeat enim molestias quam, illum ullam ipsa repellat, necessitatibus quis cumque voluptatum nesciunt. Quia possimus est in recusandae saepe nostrum.
+                    </p>
+                </li>
+                <li class="cs-faq-item">
+                    <button class="cs-button">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/map-pin-gold.svg" alt="icon" width="32" height="32">
+                        <span class="cs-button-text">
+                            Live Instructor e-Training
+                        </span>
+                        <span class="cs-indicator" aria-hidden="true"></span>
+                    </button>
+                    <p class="cs-item-p">
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quod sapiente placeat enim molestias quam, illum ullam ipsa repellat, necessitatibus quis cumque voluptatum nesciunt. Quia possimus est in recusandae saepe nostrum.
+                    </p>
+                </li>
+                <li class="cs-faq-item">
+                    <button class="cs-button">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/map-pin-gold-2.svg" alt="icon" width="32" height="32">
+                        <span class="cs-button-text">
+                            Onsite Classroom Training
+                        </span>
+                        <span class="cs-indicator" aria-hidden="true"></span>
+                    </button>
+                    <p class="cs-item-p">
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quod sapiente placeat enim molestias quam, illum ullam ipsa repellat, necessitatibus quis cumque voluptatum nesciunt. Quia possimus est in recusandae saepe nostrum.
+                    </p>
+                </li>
+            </ul> -->
+            <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
+        </div>
+    </div>
+</section>
+                                
+<!-- ============================================ -->
+<!--               Location Content            -->
+<!-- ============================================ -->
+
+<section id="services-2051">
+    <div class="cs-container">
+        <div class="cs-wrapper">
+            <div class="cs-content">
+                <h2 class="cs-title">{{ h25 }}</h2>
+                <div class="cs-text">
+                    {{ p5 | markdown | safe }}
+                </div>
+                
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
+            </div>
+            <div class="cs-picture-group">
+                <picture class="cs-picture">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="/assets/images/roofing-contractor-near-me.png">
+                    <!--Tablet and above Image-->
+                    <source media="(min-width: 601px)" srcset="/assets/images/roofing-contractor-near-me.png">
+                    <img loading="lazy" decoding="async" src="/assets/images/roofing-contractor-near-me.png" alt="roofing contractor near {{ location }}" width="328" height="520">
+                </picture>
+            </div>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                <div class="cs-flex">
+                    <h3 class="cs-h3">What does a {{ location }} roofing contractor do?</h3>
+                    <p class="cs-item-text">A {{ location }} roofing contractor installs, repairs, and maintains residential and commercial roofing systems to protect properties from weather damage and extend roof lifespan. They diagnose hidden problems, recommend appropriate materials, ensure code compliance, and implement safety protocols—delivering expertise that prevents costly mistakes and premature roof failure.
+                    </p>
+                    <a href="/blog/what-does-a-roofing-contractor-do" class="cs-link">
+                        Learn More
+                    </a>
+                </div>
+                <picture class="cs-item-picture">
+                    <img loading="lazy" decoding="async"
+                    src="/assets/images/residential-roofing-services.png" alt="what does a {{ location }} roofing contractor do"
+                    width="181" height="102">
+                </picture>
+            </li>
+            <li class="cs-item">
+                <div class="cs-flex">
+                    <h3 class="cs-h3">Benefits of {{ location }} Roofing Upgrades</h3>
+                    <p class="cs-item-text">Upgrading your {{ location }} roof delivers two primary benefits: reduced energy consumption through better insulation and ventilation, and lower long-term maintenance costs by eliminating recurring repairs. However, not every roof needs upgrading—age, condition, and cost comparison determine whether replacement makes financial sense. Understanding these factors helps you make the right decision for your home and budget.
+                    </p>
+                    <a href="/blog/residential-roof-upgrade-benefits" class="cs-link">
+                        Learn More
+                    </a>
+                </div>
+                <picture class="cs-item-picture">
+                    <img loading="lazy" decoding="async"
+                    src="/assets/images/residential-roof-upgrade-benefits.jpg" alt="benefits of {{ location }} roofing upgrades" width="181"
+                    height="102">
+                </picture>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                     FAQ                      -->
+<!-- ============================================ -->
+
+<section id="faq-1466">
+    <div class="cs-container">
+        <picture class="cs-picture">
+            <source media="(max-width: 600px)" srcset="/assets/images/roofer-near-me.jpg">
+            
+            <source media="(min-width: 601px)" srcset="/assets/images/roofer-near-me.jpg">
+            <img loading="lazy" decoding="async" src="/assets/images/roofer-near-me.jpg" alt="roofer near me in {{ location }}" width="522" height="609" aria-hidden="true">
+        </picture>
+        <div class="cs-content">
+            <h2 class="cs-title">{{ h26 }}</h2>
+            <ul class="cs-faq-group">
+                <li class="cs-faq-item active">
+                    <button class="cs-button">
+                        <h3 class="cs-button-text">
+                            {{ faq1 }}
+                        </h3>
+                    </button>
+                    <div class="cs-item-p">
+                        {{ a1 | markdown | safe }}
+                    </div>
+                </li>
+                <li class="cs-faq-item ">
+                    <button class="cs-button">
+                        <h3 class="cs-button-text">
+                            {{ faq2 }}
+                        </h3>
+                    </button>
+                    <div class="cs-item-p">
+                        {{ a2 | markdown | safe }}
+                    </div>
+                </li>
+                <li class="cs-faq-item ">
+                    <button class="cs-button">
+                        <h3 class="cs-button-text">
+                            {{ faq3 }}
+                        </h3>
+                    </button>
+                    <div class="cs-item-p">
+                        {{ a3 | markdown | safe }}
+                    </div>
+                </li>
+                <li class="cs-faq-item ">
+                    <button class="cs-button">
+                        <h3 class="cs-button-text">
+                            {{ faq4 }}
+                        </h3>
+                    </button>
+                    <div class="cs-item-p">
+                        {{ a4 | markdown | safe }}
+                    </div>
+                </li>
+                <li class="cs-faq-item ">
+                    <button class="cs-button">
+                        <h3 class="cs-button-text">
+                            {{ faq5 }}
+                        </h3>
+                    </button>
+                    <div class="cs-item-p">
+                        {{ a5 | markdown | safe }}
+                    </div>
+                </li>
+                <li class="cs-faq-item ">
+                    <button class="cs-button">
+                        <h3 class="cs-button-text">
+                            {{ faq6 }}
+                        </h3>
+                    </button>
+                    <div class="cs-item-p">
+                        {{ a6 | markdown | safe }}
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+                                
+
+<!-- ============================================ -->
+<!--                 Why Choose Us                -->
+<!-- ============================================ -->
+
+<section id="why-choose-1821">
+    <div class="cs-container">
+        <div class="cs-content">
+            <h2 class="cs-title">Why Choose RoofingServe for {{ location }}?</h2>
+            <picture class="cs-picture">
+                <!--Mobile Image-->
+                <source media="(max-width: 600px)" srcset="/assets/images/why-choose-roofing-serve.jpg">
+                <!--Tablet and above Image-->
+                <source media="(min-width: 601px)" srcset="/assets/images/why-choose-roofing-serve.jpg">
+                <img loading="lazy" decoding="async" src="/assets/images/why-choose-roofing-serve.jpg" alt="best roofer in {{ location }}" width="562" height="568">
+            </picture>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                <img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/red-house.svg" alt="icon" width="32" height="32">
+                <div class="cs-item-wrapper">
+                    <h3 class="cs-h3">
+                        Your {{ location }} ZIP Code Gets You the Right Roofer—Not a List of Maybes
+                    </h3>
+                    <p class="cs-item-text">
+                        Most homeowner face decision paralysis: 47 Google results, conflicting reviews, roofing companies {{ location }} who don't call back, and zero idea who's actually qualified. RoofingServe eliminates that nightmare. Enter your {{ location }} ZIP code after you call us and you're instantly matched with a licensed roofer who's already serving your specific {{ location }} neighborhood—verified, available, and ready to talk. No sales pitch. No "we'll get back to you." Just immediate access to a professional who knows your area's building patterns, storm risks, and material requirements. While others waste days researching, you're already scheduled.
+                    </p>
+                </div>
+            </li>
+            <li class="cs-item">
+                <img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/red-layer.svg" alt="icon" width="32" height="32">
+                <div class="cs-item-wrapper">
+                    <h3 class="cs-h3">
+                        Pre-Screened Roofing Company in {{ location }}—Because Your Home Deserves Better Than a Gamble
+                    </h3>
+                    <p class="cs-item-text">
+                        Hiring the wrong {{ location }} roofing company costs thousands in repairs, delays, and stress. We've done the vetting so you don't have to. Every contractor in our network has verified licensing, active insurance, proven local experience in {{ location }}, and a track record of quality work. No fly-by-night operators. No unlicensed "handymen" promising cheap roof fixes. When you need roof repair, replacement, or installation in {{ location }}, you're connected with professionals who've already earned their spot through standards most directories don't even check. That's the protection generic search results can't offer.
+                    </p>
+                </div>
+            </li>
+            <li class="cs-item">
+                <img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/red-hourglass.svg" alt="icon" width="32" height="32">
+                <div class="cs-item-wrapper">
+                    <h3 class="cs-h3">
+                        Storm Damage? Leak Emergency? Talk to a {{ location }} Roofer in Under 2 Minutes
+                    </h3>
+                    <p class="cs-item-text">
+                        Roofing emergencies don't wait for business hours or callback schedules. When water's dripping into your living room or you've got shingles in your yard after a storm, you need help now. RoofingServe's rapid-response system connects you with available {{ location }} roofing professionals who handle emergency repairs—not next week, but today. One call bridges the gap between panic and solution. While other services collect your information and "pass it along," we get you directly to a roofer who can assess damage and start protecting your home immediately.
+                    </p>
+                </div>
+            </li>
+            <li class="cs-item">
+                <img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/red-flower.svg" alt="icon" width="32" height="32">
+                <div class="cs-item-wrapper">
+                    <h3 class="cs-h3">
+                        Local {{ location }} Roofing Knowledge That Corporate Chains Can't Match
+                    </h3>
+                    <p class="cs-item-text">
+                        Big franchise roofers follow corporate playbooks written for generic suburbs—not the specific roofing needs of {{ location }}. Our network consists of local contractors who understand {{ location }} moisture issues, how summer heat affects different roofing materials, which shingle types hold up best against {{ location }} storms. This isn't roofing knowledge from a training manual. It's experience earned on {{ location }} roofs during ruthless weather. When you're matched through RoofingServe, you're working with professionals who've already solved problems identical to yours, not learning on your dime.
+                    </p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+                                                                                                  
+
+    <!-- ============================================ -->
+    <!--                   Gallery                    -->
+    <!-- ============================================ -->
+
+    <!-- <section id="gallery-48">
+        <div class="cs-container">
+            <div class="cs-content">
+                <span class="cs-topper">Our Portfolio</span>
+                <h2 class="cs-title">Et orci volutpat, back up generator installations</h2>
+            </div>
+            <div class="cs-image-group">
+                <div class="cs-row cs-row-1">
+                    <picture class="cs-picture cs-picture-1">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port1.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port1.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port1.jpg" alt="new hallway" width="420" height="567">
+                    </picture>
+                    <picture class="cs-picture cs-picture-2">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port4.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port4.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port4.jpg" alt="new home construction" width="420" height="630">
+                    </picture>
+                    <picture class="cs-picture cs-picture-3">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port7.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port7.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port7.jpg" alt="building a new wall" width="420" height="512">
+                    </picture>
+                </div>
+                <div class="cs-row cs-row-2">
+                    <picture class="cs-picture cs-picture-1">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port2.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port2.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port2.jpg" alt="new kitchen" width="420" height="492">
+                    </picture>
+                    <picture class="cs-picture cs-picture-2">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port5.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port5.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port5.jpg" alt="apartment addition" width="420" height="517">
+                    </picture>
+                    <picture class="cs-picture cs-picture-3">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port8.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port8.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port8.jpg" alt="kew kitchen cabinets" width="420" height="629">
+                    </picture>
+                </div>
+                <div class="cs-row cs-row-3">
+                    <picture class="cs-picture cs-picture-1">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port3.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port3.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port3.jpg" alt="new black window structure" width="420" height="625">
+                    </picture>
+                    <picture class="cs-picture cs-picture-2">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port6.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port6.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port6.jpg" alt="kitchen rebovation" width="420" height="452">
+                    </picture>
+                    <picture class="cs-picture cs-picture-3">
+                        <source media="(max-width: 600px)" srcset="/assets/images/portfolio/port9.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/portfolio/port9.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/portfolio/port9.jpg" alt="bathroom renovation" width="420" height="629">
+                    </picture>
+                </div>
+            </div>
+            <a href="/contact/" class="cs-button-solid">Get Started</a>
+        </div>
+    </section> -->
+
+        <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="RPsbs-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group map-1834">
+    <div class="cs-background">
+        <iframe loading="lazy" src="{{ mapUrl }}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <!-- <div class="cs-container">
+        <ul class="cs-card-group">
+            {% if collections.location | length == 0 %}
+            <p>More service coverage coming soon!</p>
+            {% else %}  {%- for location in collections.location | reverse -%}
+            <li class="cs-item">
+                <a href="{{ location.url }}" class="cs-li-link cs-drop-link"
+                  >{{ location.data.location }} &#8594;</a
+                >
+            </li>
+            {%- endfor -%}{% endif %}
+        </ul>
+    </div> -->
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <h2 class="cs-title">
+                    {{ h27 }}
+                </h2>
+                <div class="cs-text">
+                    {{ p6 | markdown | safe }}
+                </div>
+                <div class="cs-quote">
+                    <div class="cs-quote-text">
+                        {{ p7 | markdown | safe }}
+                    </div>
+                </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+<!-- ============================================ -->
+<!--                     CTA                      -->
+<!-- ============================================ -->
+
+<section id="cta-51">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">Contact Us</span>
+            <h2 class="cs-title">Stop Searching—Your Trusted Roofer in {{ location }} Is One Call Away</h2>
+            <p class="cs-text">
+                Your roof won't fix itself, and waiting only makes problems worse. Call {{ client.phoneFormatted }} right now and speak with a qualified {{ location }} roofing professional in under 2 minutes. No forms to fill out. No waiting for callbacks. No pressure—just honest answers about your roof and a clear path forward. Whether it's an emergency leak or a planned replacement, the right contractor is ready to help today. Make the call that protects your home.
+            </p>
+           <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+        </div>
+    </div>
+    <!-- Background Image-->
+    <picture class="cs-picture">
+        <!--Mobile Image-->
+        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 812 }) | avif %}" type="image/avif">
+        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 812 }) | webp %}" type="image/webp">
+        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 812 }) | jpeg %}" type="image/jpeg">
+        <!--Tablet Image-->
+        <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 750 }) | avif %}" type="image/avif">
+        <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 750 }) | webp %}" type="image/webp">
+        <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 750 }) | jpeg %}" type="image/jpeg">
+        <!--Desktop Image-->
+        <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 555 }) | avif %}" type="image/avif">
+        <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 555 }) | webp %}" type="image/webp">
+        <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 555 }) | jpeg %}" type="image/jpeg">
+        <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 555 }) | jpeg %}" alt="trusted roofer {{ location }}" width="1920" height="426" loading="lazy" decoding="async">
+    </picture>
+</section>
+
+{% endblock %}

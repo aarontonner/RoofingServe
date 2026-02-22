@@ -1,0 +1,177 @@
+---
+title: "Contact Us | Roofing Serve"
+description: "The best way to contact RoofingServe."
+permalink: "/contact/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/contact.css">
+    <link rel="stylesheet" href="/assets/css/projects.css">
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | avif %}"/>
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 576, height: 640 }) | avif %}"/>
+
+<!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
+    {% if client.isProduction %}
+        <link rel="preload" href="/assets/css/local.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link rel="stylesheet" href="/assets/css/local.css">
+        </noscript>
+
+    {% else %}
+        <link rel="stylesheet" href="/assets/css/local.css" />
+    {% endif %}
+    {% include "components/home-schema.html" %}
+    {% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <span class="cs-int-title">Contact Us</span>
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Home</a>
+                <a href="/contact/" class="cs-link cs-active">Contact Us</a>
+            </div>
+            <br>
+            <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
+        </div>
+        <!--Background Image-->
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 640, height: 600 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2048, height: 942 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 628 }) | jpeg %}" alt="contact us" width="1920" height="482" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+            <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="RPsbs-313">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group map-1834">
+    <div class="cs-background">
+        <iframe loading="lazy" src="https://www.google.com/maps/d/u/0/embed?mid=1k7wgxW54ctxxOwuGSDnSpTrJjERzePw&ehbc=2E312F&noprof=1" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <!-- <div class="cs-container">
+        <ul class="cs-card-group">
+            {% if collections.service | length == 0 %}
+            <p>More service coverage coming soon!</p>
+            {% else %}  {%- for service in collections.service | reverse -%}
+            <li class="cs-item">
+                <a href="{{ service.url }}" class="cs-li-link cs-drop-link"
+                  >{{ service.data.service }} &#8594;</a
+                >
+            </li>
+            {%- endfor -%}{% endif %}
+        </ul>
+    </div> -->
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <h2 class="cs-title">
+                    Contact RoofingServe
+                </h2>
+                <p class="cs-text">
+Why We Don't Use Contact Forms (And Why That's Better for You). You won't find a "fill out this form and we'll get back to you" option here. That's intentional.
+Contact forms create exactly the problem <a href="/">RoofingServe</a> was built to solve: waiting. You submit your <a href="/blog">roofing information</a>, then sit around wondering when someone will respond, who that person will be, and whether they'll actually know anything about roofing issues in your specific area.
+We skip all of that.
+                </p>
+                <p class="cs-text"><strong>When you call RoofingServe directly, here's what happens:</strong> Within seconds of providing your ZIP code, our system identifies licensed <a href="/residential">roofing professionals</a> actively serving your exact area—not just your state or region, but contractors who regularly work in your specific community and understand your local conditions.
+</p>
+                <div class="cs-quote">
+                    <div class="cs-quote-text">
+                        Residential Roofing Areas We Serve:
+                        <ul>
+                {% if collections.location | length == 0 %}
+                <p>Coming soon</p>
+              {% else %}  {%- for location in collections.location | reverse -%}
+              <li>
+                <a href="{{ location.url }}" class="cs-li-link cs-drop-link"
+                  >{{ location.data.location }}</a
+                >{%- endfor -%}{% endif %}</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">{{ client.phoneFormatted }}</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+<!--                     CTA                      -->
+<!-- ============================================ -->
+
+<section id="cta-697">
+    <div class="cs-container">
+        <div class="cs-content">
+            <h2 class="cs-title">Ready to skip the waiting game?</h2>
+            <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Now: {{ client.phoneFormatted }}</a>
+        </div>
+    </div>
+    <!--SVG Waves Background-->
+    <img class="cs-background" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2Fwaves-3.svg" alt="emergency roofing company {{ location }}" width="1920" height="318" loading="lazy" decoding="async" aria-hidden="true">
+</section>
+
+    <!-- ============================================ -->
+<!--                   Services                   -->
+<!-- ============================================ -->
+
+<section id="services-343">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">Our Services</span>
+            <h2 class="cs-title">Complete Residential Roofing Services</h2>
+            <p class="cs-text">
+                <a href="/">Professional roofing</a> services should cover more than just repairs when disaster strikes. Whether you're a homeowner protecting your home's exterior or managing a property that needs reliable maintenance, comprehensive roofing solutions matter. RoofingServe connects you with the best contractors <a href="/areas">nationwide</a> who handle everything from proactive inspections that catch problems early to full-scale replacements that transform aging roofs into long-term exterior protection. Our network includes specialists experienced in both residential and commercial roofing projects, ensuring you get the right <a href="/blog">roofing expertise</a> for your specific property type. From routine maintenance that extends roof lifespan to urgent storm response when minutes count, the roofing pro's we match you with deliver complete solutions—not patchwork fixes that fail next season. Looking for professional roofing advice? Our blog covers in-depth expert guides on everything from <a href="/blog/residential-roof-upgrade-benefits">the benfits of a residential roof upgrade</a> to providing information on <a href="/blog/what-does-a-roofing-contractor-do">what a roofing contractor does</a>. So if you need roofing help today, read further on our roofing guides, or talk to a local expert in your area today! 
+            Want to read more <a href="/about">about us</a>?
+            </p>
+        </div>
+        <ul class="cs-card-group">
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-repair-services.png">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-repair-services.png" alt="roof service" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-repairs" class="cs-link"><h3 class="cs-h3">Roof Repairs</h3></a>
+                    <p class="cs-item-text">
+                        Connect with verified roof repair specialists in your area. Licensed professionals for leak fixes, storm damage, and emergency repairs. Get matched in seconds. Dial our number and provide your local ZIP code. We'll instantly connect you with a certified roof repairs specialist who serves your neighborhood—no waiting, no hassle.
+                    </p>
+                
+            </li>
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/best-roof-replacement-services.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/best-roof-replacement-services.jpg" alt="roof service" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <a href="/residential/roof-replacements" class="cs-link"><h3 class="cs-h3">Roof Replacements</h3></a>
+                    <p class="cs-item-text">
+                        Roof replacement isn't just a major expense—it's one of the most critical investments you'll make in your home's long-term protection, energy efficiency, and property value. Unlike repairs addressing isolated problems, full roof replacement involves removing your entire existing roofing system down to the decking and installing a complete new assembly engineered to last 20-50+ years depending on materials chosen.
+                    </p>
+        </ul>
+        <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
+    </div>
+</section>
+
+{% endblock %}
