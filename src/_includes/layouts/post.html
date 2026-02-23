@@ -2,6 +2,25 @@
 <link rel="stylesheet" href="/assets/css/blog.css" />
 <link rel="stylesheet" href="/assets/css/projects.css" />
 
+<!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
+{% if client.isProduction %}
+<link
+  rel="preload"
+  href="/assets/css/local.css"
+  as="style"
+  onload="
+    this.onload = null
+    this.rel = 'stylesheet'
+  "
+/>
+<noscript>
+  <link rel="stylesheet" href="/assets/css/local.css" />
+</noscript>
+
+{% else %}
+<link rel="stylesheet" href="/assets/css/local.css" />
+{% endif %}
+
 <!-- To ensure proper validation, prevent errors, and encourage developers to check, schema's are an opt-in feature. They're very bespoke and requires some customising  -->
 <!-- Uncomment the code below to enable Structured Data, and test it when you deploy to Netlify - https://developers.google.com/search/docs/appearance/structured-data -->
 {% include "components/post-schema.html" %} {% endblock %} {% block body %}
@@ -214,7 +233,7 @@
             loading="lazy"
             decoding="async"
             src="/assets/images/best-roof-repair-services.png"
-            alt="{{ service }} information"
+            alt="roofing information"
             width="413"
             height="240"
             aria-hidden="true"
@@ -241,7 +260,7 @@
             loading="lazy"
             decoding="async"
             src="/assets/images/best-roof-replacement-services.jpg"
-            alt="information on {{ service }}"
+            alt="information on roofing"
             width="413"
             height="240"
             aria-hidden="true"
@@ -252,6 +271,34 @@
         >
         <p class="cs-item-text">
           Call us today to tell us what material you want for your new roof!
+        </p>
+      </li>
+      <li class="cs-item">
+        <picture class="cs-picture">
+          <source
+            media="(max-width: 600px)"
+            srcset="/assets/images/metal-roofing-services.jpg"
+          />
+          <source
+            media="(min-width: 601px)"
+            srcset="/assets/images/metal-roofing-services.jpg"
+          />
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/assets/images/metal-roofing-services.jpg"
+            alt="information on roofing"
+            width="413"
+            height="240"
+            aria-hidden="true"
+          />
+        </picture>
+        <a href="/residential/roof-replacements" class="cs-link"
+          ><h3 class="cs-h3">Metal Roofing</h3></a
+        >
+        <p class="cs-item-text">
+          Call us today to tell us what material you want for your new metal
+          roof!
         </p>
       </li>
     </ul>

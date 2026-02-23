@@ -325,6 +325,19 @@
                     <p class="cs-item-text">
                         Call us today to tell us what material you want for your new roof!
                     </p>
+            </li>
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/metal-roofing-services.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/metal-roofing-services.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/metal-roofing-services.jpg" alt="metal roof service" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Metal Roofing</h3>
+                    <p class="cs-item-text">
+                        Call now and talk to an expert about your metal roof needs.
+                    </p>
+            </li>
         </ul>
         <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
     </div>
@@ -770,5 +783,5 @@
         <img src="{% getUrl "/assets/images/residential-roofer.png" | resize({ width: 2500, height: 555 }) | jpeg %}" alt="trusted {{ service }}" width="1920" height="426" loading="lazy" decoding="async">
     </picture>
 </section>
-
+{% include 'components/featured-posts-reg.html' %}
 {% endblock %}

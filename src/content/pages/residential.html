@@ -194,6 +194,19 @@ permalink: "/residential/"
                     <p class="cs-item-text">
                         Roof replacement isn't just a major expense—it's one of the most critical investments you'll make in your home's long-term protection, energy efficiency, and property value. Unlike repairs addressing isolated problems, full roof replacement involves removing your entire existing roofing system down to the decking and installing a complete new assembly engineered to last 20-50+ years depending on materials chosen.
                     </p>
+            </li>
+            <li class="cs-item">
+                
+                    <picture class="cs-picture">
+                        <source media="(max-width: 600px)" srcset="/assets/images/metal-roofing-services.jpg">
+                        <source media="(min-width: 601px)" srcset="/assets/images/metal-roofing-services.jpg">
+                        <img loading="lazy" decoding="async" src="/assets/images/metal-roofing-services.jpg" alt="metal roof service" width="413" height="240" aria-hidden="true">
+                    </picture>
+                    <h3 class="cs-h3">Metal Roofing</h3>
+                    <p class="cs-item-text">
+                        Connect with certified metal roofing contractors in your area. Licensed specialists for standing seam installation, metal roof repair, storm damage restoration, and full metal roofing system upgrades designed for maximum durability, energy efficiency, and long-term value. Get matched in seconds. Dial our number and provide your local ZIP code. We'll instantly connect you with a pre-vetted metal roofer who serves your neighborhood — no endless searching, no unqualified crews, just dependable metal roofing done right.
+                    </p>
+            </li>
         </ul>
         <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Us: {{ client.phoneFormatted }}</a>
     </div>
@@ -250,7 +263,7 @@ permalink: "/residential/"
             </div>
         </div>
     </section>
-
+{% include 'components/featured-posts-reg.html' %}
     {% include 'sections/cta.html' %}
 
 {% endblock %}

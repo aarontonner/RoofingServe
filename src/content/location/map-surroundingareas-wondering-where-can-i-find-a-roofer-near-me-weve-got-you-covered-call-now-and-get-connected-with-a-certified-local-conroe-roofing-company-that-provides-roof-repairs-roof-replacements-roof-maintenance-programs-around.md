@@ -56,7 +56,7 @@ p3: >-
   A roof replacement requires experienced contractors who understand local building codes and weather challenges specific to Conroe. RoofingServe connects you with screened specialists who've proven their expertise right here in our community.
 
 
-  A new roof does more than stop leaks. It improves energy efficiency, boosts curb appeal, and protects your biggest asset for decades to come. The modern roofing materials we use (popular residential roof choices include metal roofing, steel roofing, aluminum roofing, synthetic roof systems, composite roofs, or polymer roofs, TPO for flat roofs, and clay/concrete tiles for roofing) are designed to withstand Texas heat, heavy rain, and high winds while keeping your home comfortable and aesthetic.
+  A new roof does more than stop leaks. It improves energy efficiency, boosts curb appeal, and protects your biggest asset for decades to come. The modern roofing materials we use (popular residential roof choices include [metal roofing](/blog/metal-roofing-guide), steel roofing, aluminum roofing, synthetic roof systems, composite roofs, or polymer roofs, TPO for flat roofs, and clay/concrete tiles for roofing) are designed to withstand Texas heat, heavy rain, and high winds while keeping your home comfortable and aesthetic.
 
 
   We eliminate the confusion of comparing dozens of Conroe roofing contractors yourself. Instead, you're matched with dependable professionals who have established reputations and local availability.
@@ -127,11 +127,11 @@ a3: Watch for frequent roof leaks, sagging areas, curling or missing shingles,
   long-term solution for safety and energy efficiency.
 a4: Most **roof installations in Conroe, TX** take one to three days, depending
   on your roof's size and chosen materials (for example designer shingle roofs
-  in Conroe might take an extra day longer than a metal roof installation).
-  RoofingServe connects you with professionals who plan each roof installation
-  step carefully to minimize disruption. From preparation through final roof
-  inspection, expect quality workmanship and attention to safety for your next
-  roof install with us.
+  in Conroe might take an extra day longer than a [metal roof
+  installation](/blog/metal-roofing-guide)). RoofingServe connects you with
+  professionals who plan each roof installation step carefully to minimize
+  disruption. From preparation through final roof inspection, expect quality
+  workmanship and attention to safety for your next roof install with us.
 faq6: Why should I use Conroe RoofingServe instead of calling roofers directly?
 a-1: If you notice missing shingles, water stains on ceilings, or damp
   insulation, it’s time to contact your local **Conroe roofing contractor**.

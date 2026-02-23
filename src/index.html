@@ -11,6 +11,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <!-- Critical styles are loaded first -->
     <link rel="stylesheet" href="/assets/css/critical.css" />
     <link rel="stylesheet" href="/assets/css/projects.css" />
+    <link rel="stylesheet" href="/assets/css/blog.css" />
 
     <!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
     {% if client.isProduction %}
@@ -244,7 +245,7 @@ Emergency roofing services when disaster strikes and every minute counts. Active
 Roof repair expertise addressing problems before they become catastrophic. Whether you're dealing with isolated leaks, missing shingles, damaged flashing, ventilation failures, or moisture intrusion, proper diagnosis and targeted repairs extend roof life while avoiding unnecessary replacement expenses. Our network includes professionals who honestly assess when repairs make sense versus when replacement becomes more economical. Want to know exactly <a href="/blog/what-does-a-roofing-contractor-do/">what our roofing contractors do</a>?
                 </p>
                 <p class="cs-text">
-Complete roof replacement for aging systems or extensive damage requiring full installation. From material selection and structural deck inspection to ventilation integration and warranty activation, replacement projects demand expertise ensuring your investment lasts 20-50+ years. We connect you with contractors experienced in asphalt shingles, metal roofing, tile systems, slate installation, and modern synthetic materials—matched to your specific needs, budget, and architectural requirements.
+Complete roof replacement for aging systems or extensive damage requiring full installation. From material selection and structural deck inspection to ventilation integration and warranty activation, replacement projects demand expertise ensuring your investment lasts 20-50+ years. We connect you with contractors experienced in asphalt shingles, <a href="/blog/metal-roofing-guide">metal roofing</a>, tile systems, slate installation, and modern synthetic materials—matched to your specific needs, budget, and architectural requirements.
                 </p>
                 <a href="tel: {{ client.phoneForTel }}" class="cs-button-solid">Call Now: {{ client.phoneFormatted }}</a>
             </div>
@@ -349,6 +350,8 @@ The true measure of any service isn't what we say about ourselves—it's what ho
             </div>
         </div>
     </section>
+
+    {% include 'components/featured-posts-reg.html' %}
 
     {% include 'sections/cta.html' %}
 {% endblock %}
